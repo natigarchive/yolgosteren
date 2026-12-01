@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yol Göstərən — Cümşüd Əsgərov | Azərbaycan Üzrə Tur Rəhbəri</title>
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Heritage & Adventure Theme Design Tokens */
+    :root[data-theme="light"] {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-2: #f1ede4;
+      --text: #16221f;
+      --muted: #566460;
+      --line: rgba(22, 34, 31, 0.11);
+      --primary: #133c33;
+      --primary-hover: #0d2b24;
+      --primary-soft: rgba(19, 60, 51, 0.09);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c1412;
+      --surface: #121e1b;
+      --surface-2: #182723;
+      --text: #f2f5f4;
+      --muted: #98a8a3;
+      --line: rgba(255, 255, 255, 0.1);
+      --primary: #2d8a75;
+      --primary-hover: #24715f;
+      --primary-soft: rgba(45, 138, 117, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.25s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--amber);
+    }
+
+    .surface-sub {
+      background-color: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .text-primary-theme {
+      color: var(--primary);
+    }
+
+    .bg-primary-theme {
+      background-color: var(--primary);
+    }
+
+    .bg-primary-theme:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .bg-primary-soft {
+      background-color: var(--primary-soft);
+    }
+
+    .text-amber-theme {
+      color: var(--amber);
+    }
+
+    .bg-amber-soft {
+      background-color: var(--amber-soft);
+    }
+
+    .border-theme {
+      border-color: var(--line);
+    }
+
+    .input-field {
+      background-color: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#133c33] selection:text-white">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg) 86%, transparent);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[74px] flex flex-wrap items-center justify-between gap-3 py-2">
+      <!-- Brand Logo -->
+      <a href="#" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-primary-theme text-white inline-flex items-center justify-center text-sm font-sans font-bold shadow-xs" aria-hidden="true">YG</span>
+        <span>Yol <span class="text-amber-theme">Göstərən</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#tours" class="hover:text-[var(--primary)] transition-colors" data-i18n="nav_tours">Turlar</a>
+        <a href="#tours" class="hover:text-[var(--primary)] transition-colors" data-i18n="nav_routes">Marşrutlar</a>
+        <a href="#notes" class="hover:text-[var(--primary)] transition-colors" data-i18n="nav_notes">Səyahət Qeydləri</a>
+        <a href="#booking" class="hover:text-[var(--primary)] transition-colors" data-i18n="nav_order">Sifariş</a>
+        <a href="https://instagram.com/yolgosteren" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--primary)] transition-colors inline-flex items-center gap-1">
+          <span>@yolgosteren</span>
+          <span class="text-xs">↗</span>
+        </a>
+      </nav>
+
+      <!-- Controls: AZ/TR/RU/EN Switcher, Light/Dark Toggle & Primary CTA -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- 4-Language Switcher -->
+        <div class="inline-flex rounded-full p-0.5 border border-theme" style="background-color: var(--surface);" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn px-2.5 py-1.5 rounded-full text-xs font-bold transition-colors bg-primary-theme text-white cursor-pointer" data-lang="az">AZ</button>
+          <button type="button" class="lang-btn px-2.5 py-1.5 rounded-full text-xs font-bold transition-colors text-muted hover:text-[var(--text)] cursor-pointer" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn px-2.5 py-1.5 rounded-full text-xs font-bold transition-colors text-muted hover:text-[var(--text)] cursor-pointer" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn px-2.5 py-1.5 rounded-full text-xs font-bold transition-colors text-muted hover:text-[var(--text)] cursor-pointer" data-lang="en">EN</button>
+        </div>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button type="button" id="themeBtn" aria-label="Toggle color theme" class="w-9 h-9 rounded-full border border-theme flex items-center justify-center text-sm font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer" style="background-color: var(--surface);">
+          <span id="themeIcon">☾</span>
+        </button>
+
+        <!-- Primary CTA -->
+        <a href="#booking" class="bg-primary-theme text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm transition-all" data-i18n="cta_book">
+          Tur Sifarişi
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="border-b border-theme py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-soft text-primary-theme text-xs font-bold tracking-wider uppercase mb-5" data-i18n="kicker">
+            CÜMŞÜD ƏSGƏROV • AZƏRBAYCAN ÜZRƏ TUR RƏHBƏRİ
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.09] tracking-tight mb-5" data-i18n="hero_title">
+            Azərbaycanın tarixini, təbiətini və gizli marşrutlarını peşəkar bələdçi ilə kəşf edin.
+          </h1>
+          <p class="text-muted text-base sm:text-lg max-w-xl leading-relaxed mb-8" data-i18n="hero_lead">
+            Qədim İpək Yolu abidələrindən Qafqazın uca dağ kəndlərinə qədər — fərdi və qrup turları, rahat nəqliyyat və unudulmaz yerli hekayələrlə səyahətinizi planlaşdırın.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#booking" class="bg-primary-theme text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-sm transition-all" data-i18n="hero_cta1">
+              Tur Sifarişi Et
+            </a>
+            <a href="https://instagram.com/yolgosteren" target="_blank" rel="noopener noreferrer" class="surface-card font-semibold text-sm sm:text-base px-5 py-3.5 rounded-full inline-flex items-center gap-2 hover:text-[var(--primary)]">
+              <svg class="w-4 h-4 text-amber-theme" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>instagram.com/yolgosteren</span>
+              <span class="text-xs opacity-75">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Featured Guide Card -->
+        <div class="lg:col-span-5">
+          <div class="surface-card rounded-3xl p-7 sm:p-8 shadow-lg relative overflow-hidden" style="border-top: 4px solid var(--amber);">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold tracking-wider uppercase text-amber-theme">@yolgosteren</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary-soft text-primary-theme" data-i18n="badge_guide">Bələdçi & Marşrut</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">
+              Cümşüd Əsgərov
+            </h2>
+            <p class="text-muted text-sm sm:text-base leading-relaxed mb-6" data-i18n="card_desc">
+              Hər səyahətçi üçün fərdi marşrut planlaması, təhlükəsiz nəqliyyat təşkili və hər bölgənin özünəməxsus tarixi hekayələri.
+            </p>
+
+            <!-- 3 Guide Highlights -->
+            <div class="grid grid-cols-3 gap-2.5 pt-5 border-t border-theme text-center">
+              <div class="surface-sub rounded-2xl p-3">
+                <strong class="block text-sm sm:text-base font-bold text-primary-theme" data-i18n="p1_val">Fərdi</strong>
+                <span class="text-[11px] sm:text-xs text-muted font-medium" data-i18n="p1">Marşrutlar</span>
+              </div>
+              <div class="surface-sub rounded-2xl p-3">
+                <strong class="block text-sm sm:text-base font-bold text-primary-theme" data-i18n="p2_val">Rahat</strong>
+                <span class="text-[11px] sm:text-xs text-muted font-medium" data-i18n="p2">Nəqliyyat</span>
+              </div>
+              <div class="surface-sub rounded-2xl p-3">
+                <strong class="block text-sm sm:text-base font-bold text-primary-theme" data-i18n="p3_val">Yerli</strong>
+                <span class="text-[11px] sm:text-xs text-muted font-medium" data-i18n="p3">Hekayələr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Tours & Routes Grid -->
+    <section id="tours" class="border-b border-theme py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-theme block mb-2" data-i18n="tours_kicker">POPULYAR İSTİQAMƏTLƏR</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-2" data-i18n="tours_title">Məşhur Turlar & Marşrutlar</h2>
+          <p class="text-muted max-w-xl text-sm sm:text-base" data-i18n="tours_sub">
+            Azərbaycanın dörd bir yanına fərdi, ailəvi və qrup turları.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Tour 1: Bakı & Abşeron -->
+          <article class="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary-theme" data-i18n="tag_t1">
+                  Tarix & Mədəniyyət
+                </span>
+                <span class="text-xs font-semibold text-muted" data-i18n="dur_t1">1 Günlük</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2.5" data-i18n="t1_title">
+                Bakı & Abşeron Turu
+              </h3>
+              <p class="text-muted text-sm leading-relaxed mb-4" data-i18n="t1_desc">
+                İçərişəhər, Qız Qalası, Şirvanşahlar Sarayı, Qobustan qayaüstü rəsmləri, Atəşgah məbədi və Yanardağ marşrutu.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-muted">
+                <span class="surface-sub px-2.5 py-1 rounded-full">İçərişəhər</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Qobustan</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Atəşgah</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Yanardağ</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectTour('Bakı & Abşeron Turu')" class="self-start text-sm font-bold text-amber-theme hover:underline inline-flex items-center gap-1 cursor-pointer" data-i18n="tour_book_link">
+              Bu turu sifariş et →
+            </button>
+          </article>
+
+          <!-- Tour 2: Şimal Marşrutu -->
+          <article class="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-soft text-amber-theme" data-i18n="tag_t2">
+                  Dağ & Təbiət
+                </span>
+                <span class="text-xs font-semibold text-muted" data-i18n="dur_t2">1–2 Günlük</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2.5" data-i18n="t2_title">
+                Şimal Marşrutu
+              </h3>
+              <p class="text-muted text-sm leading-relaxed mb-4" data-i18n="t2_desc">
+                Beşbarmaq dağı, Quba, Qəçrəş meşəsi, Avropanın ən hündür yaşayış məntəqələrindən Xınalıq, Qusar və Şahdağ.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-muted">
+                <span class="surface-sub px-2.5 py-1 rounded-full">Quba</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Xınalıq</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Qusar</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Şahdağ</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectTour('Şimal Marşrutu (Quba - Xınalıq - Şahdağ)')" class="self-start text-sm font-bold text-amber-theme hover:underline inline-flex items-center gap-1 cursor-pointer" data-i18n="tour_book_link">
+              Bu turu sifariş et →
+            </button>
+          </article>
+
+          <!-- Tour 3: Şimal-Qərb & Qarabağ -->
+          <article class="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary-theme" data-i18n="tag_t3">
+                  İrs & Ekspedisiya
+                </span>
+                <span class="text-xs font-semibold text-muted" data-i18n="dur_t3">2–3 Günlük</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2.5" data-i18n="t3_title">
+                Şimal-Qərb & Qarabağ
+              </h3>
+              <p class="text-muted text-sm leading-relaxed mb-4" data-i18n="t3_desc">
+                Şamaxı, Lahıc misgərlik kəndi, Qəbələ, Şəki Xan Sarayı, eləcə də Şuşa və Laçın istiqamətində xüsusi turlar.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-muted">
+                <span class="surface-sub px-2.5 py-1 rounded-full">Şəki</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Qəbələ & Lahıc</span>
+                <span class="surface-sub px-2.5 py-1 rounded-full">Şuşa & Laçın</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectTour('Şimal-Qərb & Qarabağ Turları')" class="self-start text-sm font-bold text-amber-theme hover:underline inline-flex items-center gap-1 cursor-pointer" data-i18n="tour_book_link">
+              Bu turu sifariş et →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel Notes / Blog Section with Interactive Modal -->
+    <section id="notes" class="border-b border-theme py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-theme block mb-2" data-i18n="notes_kicker">BƏLƏDÇİ GÜNDƏLİYİ</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-2" data-i18n="notes_title">Səyahət Qeydləri & Tövsiyələr</h2>
+          <p class="text-muted max-w-xl text-sm sm:text-base" data-i18n="notes_sub">
+            Yola çıxmazdan əvvəl faydalı məlumatlar, dağ marşrutları və yerli mədəniyyət haqqında qeydlər.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="notesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Why Travel With Cümşüd Əsgərov + Interactive Tour Booking Form -->
+    <section id="booking" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Left: Why Travel With Cümşüd Əsgərov -->
+        <div class="surface-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-theme block mb-2" data-i18n="why_kicker">NİYƏ BİZİMLƏ SƏYAHƏT?</span>
+            <h3 class="font-serif text-3xl font-bold mb-3" data-i18n="why_title">Niyə Cümşüd Əsgərov ilə Səyahət?</h3>
+            <p class="text-muted text-sm sm:text-base mb-6" data-i18n="why_desc">
+              Sadəcə ünvanları göstərmirik — hər bölgənin ruhunu, tarixini və ən gözəl mənzərə nöqtələrini tanıdırıq.
+            </p>
+
+            <ul class="space-y-3 mb-8">
+              <li class="surface-sub rounded-2xl px-4 py-3.5 text-sm font-medium flex items-start gap-3">
+                <span class="text-primary-theme font-bold">✓</span>
+                <span data-i18n="w1">İstəyinizə və vaxtınıza uyğun fərdi marşrut planlaması</span>
+              </li>
+              <li class="surface-sub rounded-2xl px-4 py-3.5 text-sm font-medium flex items-start gap-3">
+                <span class="text-primary-theme font-bold">✓</span>
+                <span data-i18n="w2">Təhlükəsiz, komfortlu nəqliyyat və təcrübəli bələdçilik</span>
+              </li>
+              <li class="surface-sub rounded-2xl px-4 py-3.5 text-sm font-medium flex items-start gap-3">
+                <span class="text-primary-theme font-bold">✓</span>
+                <span data-i18n="w3">Gizli foto nöqtələri, yerli mətbəx və səmimi atmosfer</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-theme flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-muted" data-i18n="ig_hint">Səyahət videoları və canlı marşrutlar:</span>
+            <a href="https://instagram.com/yolgosteren" target="_blank" rel="noopener noreferrer" class="surface-sub hover:border-[var(--primary)] px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors">
+              <span>Instagram: @yolgosteren</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Tour Booking / Inquiry Form -->
+        <div class="surface-card rounded-3xl p-7 sm:p-9" style="border-top: 4px solid var(--primary);">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-theme block mb-2" data-i18n="form_kicker">TUR SİFARİŞİ & SORĞU</span>
+          <h3 class="font-serif text-3xl font-bold mb-2" data-i18n="form_title">Səyahətinizi Planlaşdıraq</h3>
+          <p class="text-muted text-sm mb-6" data-i18n="form_desc">
+            Marşrutu seçin və əlaqə məlumatlarınızı buraxın — sizinlə ən qısa zamanda əlaqə saxlanılacaq.
+          </p>
+
+          <form id="tourForm" class="space-y-3.5">
+            <div>
+              <input type="text" id="guestName" required class="input-field w-full rounded-xl px-4 py-3 text-sm" placeholder="Adınız və Soyadınız" />
+            </div>
+            <div>
+              <input type="tel" id="guestContact" required class="input-field w-full rounded-xl px-4 py-3 text-sm" placeholder="Telefon / WhatsApp (+994...)" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="tourSelect" class="input-field w-full rounded-xl px-4 py-3 text-sm">
+                <option value="Bakı & Abşeron Turu" data-i18n="opt_t1">Bakı & Abşeron Turu</option>
+                <option value="Şimal Marşrutu (Quba - Xınalıq - Şahdağ)" data-i18n="opt_t2">Şimal Marşrutu (Quba - Xınalıq)</option>
+                <option value="Şimal-Qərb & Qarabağ Turları" data-i18n="opt_t3">Şimal-Qərb & Qarabağ</option>
+                <option value="Fərdi / Xüsusi Marşrut" data-i18n="opt_custom">Fərdi / Xüsusi Marşrut</option>
+              </select>
+              <input type="text" id="dateGuests" class="input-field w-full rounded-xl px-4 py-3 text-sm" placeholder="Tarix və nəfər sayı (məs: 15 May, 4 nəfər)" />
+            </div>
+            <div>
+              <textarea id="guestMessage" rows="3" class="input-field w-full rounded-xl px-4 py-3 text-sm" placeholder="Əlavə istəkləriniz və ya sualınız..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-primary-theme text-white font-semibold text-sm py-3.5 rounded-xl shadow-sm transition-all cursor-pointer" data-i18n="submit_btn">
+              Tur Sorğusu Göndər
+            </button>
+
+            <!-- Instant Confirmation Message Box -->
+            <div id="tourConfirmation" class="hidden rounded-2xl p-4 bg-primary-soft border border-[var(--primary)] text-sm">
+              <p class="font-bold text-primary-theme mb-1" id="confirmTitle"></p>
+              <p class="text-xs text-muted" id="confirmDetail"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-theme py-8 text-sm text-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 <strong class="text-[var(--text)]">Cümşüd Əsgərov (@yolgosteren)</strong> — <span data-i18n="footer_rights">Azərbaycan Üzrə Tur Rəhbəri</span></div>
+      <a href="https://instagram.com/yolgosteren" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--primary)] font-medium transition-colors">
+        instagram.com/yolgosteren ↗
+      </a>
+    </div>
+  </footer>
+
+  <!-- Travel Note Reader Modal -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="surface-card rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <span id="modalTag" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-soft text-amber-theme"></span>
+        <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full border border-theme flex items-center justify-center text-sm hover:border-[var(--primary)] cursor-pointer" aria-label="Close modal">✕</button>
+      </div>
+      <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold mb-4 leading-snug"></h3>
+      <div id="modalBody" class="text-muted text-sm sm:text-base leading-relaxed space-y-3 mb-6"></div>
+      <div class="pt-4 border-t border-theme flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="modalBookBtn" class="bg-primary-theme text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full cursor-pointer" data-i18n="cta_book">
+          Tur Sifarişi
+        </button>
+        <a href="https://instagram.com/yolgosteren" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-amber-theme hover:underline">
+          @yolgosteren ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete Multi-Lingual Translations (AZ, TR, RU, EN)
+    const UI = {
+      az: {
+        nav_tours: "Turlar",
+        nav_routes: "Marşrutlar",
+        nav_notes: "Səyahət Qeydləri",
+        nav_order: "Sifariş",
+        cta_book: "Tur Sifarişi",
+        kicker: "CÜMŞÜD ƏSGƏROV • AZƏRBAYCAN ÜZRƏ TUR RƏHBƏRİ",
+        hero_title: "Azərbaycanın tarixini, təbiətini və gizli marşrutlarını peşəkar bələdçi ilə kəşf edin.",
+        hero_lead: "Qədim İpək Yolu abidələrindən Qafqazın uca dağ kəndlərinə qədər — fərdi və qrup turları, rahat nəqliyyat və unudulmaz yerli hekayələrlə səyahətinizi planlaşdırın.",
+        hero_cta1: "Tur Sifarişi Et",
+        badge_guide: "Bələdçi & Marşrut",
+        card_desc: "Hər səyahətçi üçün fərdi marşrut planlaması, təhlükəsiz nəqliyyat təşkili və hər bölgənin özünəməxsus tarixi hekayələri.",
+        p1_val: "Fərdi",
+        p1: "Marşrutlar",
+        p2_val: "Rahat",
+        p2: "Nəqliyyat",
+        p3_val: "Yerli",
+        p3: "Hekayələr",
+        tours_kicker: "POPULYAR İSTİQAMƏTLƏR",
+        tours_title: "Məşhur Turlar & Marşrutlar",
+        tours_sub: "Azərbaycanın dörd bir yanına fərdi, ailəvi və qrup turları.",
+        tag_t1: "Tarix & Mədəniyyət",
+        dur_t1: "1 Günlük",
+        t1_title: "Bakı & Abşeron Turu",
+        t1_desc: "İçərişəhər, Qız Qalası, Şirvanşahlar Sarayı, Qobustan qayaüstü rəsmləri, Atəşgah məbədi və Yanardağ marşrutu.",
+        tag_t2: "Dağ & Təbiət",
+        dur_t2: "1–2 Günlük",
+        t2_title: "Şimal Marşrutu",
+        t2_desc: "Beşbarmaq dağı, Quba, Qəçrəş meşəsi, Avropanın ən hündür yaşayış məntəqələrindən Xınalıq, Qusar və Şahdağ.",
+        tag_t3: "İrs & Ekspedisiya",
+        dur_t3: "2–3 Günlük",
+        t3_title: "Şimal-Qərb & Qarabağ",
+        t3_desc: "Şamaxı, Lahıc misgərlik kəndi, Qəbələ, Şəki Xan Sarayı, eləcə də Şuşa və Laçın istiqamətində xüsusi turlar.",
+        tour_book_link: "Bu turu sifariş et →",
+        notes_kicker: "BƏLƏDÇİ GÜNDƏLİYİ",
+        notes_title: "Səyahət Qeydləri & Tövsiyələr",
+        notes_sub: "Yola çıxmazdan əvvəl faydalı məlumatlar, dağ marşrutları və yerli mədəniyyət haqqında qeydlər.",
+        read_note: "Ətraflı oxu →",
+        why_kicker: "NİYƏ BİZİMLƏ SƏYAHƏT?",
+        why_title: "Niyə Cümşüd Əsgərov ilə Səyahət?",
+        why_desc: "Sadəcə ünvanları göstərmirik — hər bölgənin ruhunu, tarixini və ən gözəl mənzərə nöqtələrini tanıdırıq.",
+        w1: "İstəyinizə və vaxtınıza uyğun fərdi marşrut planlaması",
+        w2: "Təhlükəsiz, komfortlu nəqliyyat və təcrübəli bələdçilik",
+        w3: "Gizli foto nöqtələri, yerli mətbəx və səmimi atmosfer",
+        ig_hint: "Səyahət videoları və canlı marşrutlar:",
+        form_kicker: "TUR SİFARİŞİ & SORĞU",
+        form_title: "Səyahətinizi Planlaşdıraq",
+        form_desc: "Marşrutu seçin və əlaqə məlumatlarınızı buraxın — sizinlə ən qısa zamanda əlaqə saxlanılacaq.",
+        ph_name: "Adınız və Soyadınız",
+        ph_contact: "Telefon / WhatsApp (+994...)",
+        ph_dateguests: "Tarix və nəfər sayı (məs: 15 May, 4 nəfər)",
+        ph_message: "Əlavə istəkləriniz və ya sualınız...",
+        opt_t1: "Bakı & Abşeron Turu",
+        opt_t2: "Şimal Marşrutu (Quba - Xınalıq)",
+        opt_t3: "Şimal-Qərb & Qarabağ",
+        opt_custom: "Fərdi / Xüsusi Marşrut",
+        submit_btn: "Tur Sorğusu Göndər",
+        confirm_title: "Tur sorğunuz qeydə alındı!",
+        confirm_detail: "Cümşüd Əsgərov (@yolgosteren) marşrut detalları üçün sizinlə tezliklə əlaqə saxlayacaq.",
+        footer_rights: "Azərbaycan Üzrə Tur Rəhbəri"
+      },
+      tr: {
+        nav_tours: "Turlar",
+        nav_routes: "Rotalar",
+        nav_notes: "Seyahat Notları",
+        nav_order: "Rezervasyon",
+        cta_book: "Tur Siparişi",
+        kicker: "CÜMŞÜD ESGEROV • AZERBAYCAN TUR REHBERİ",
+        hero_title: "Azerbaycan'ın tarihini, doğasını ve gizli rotalarını deneyimli rehberle keşfedin.",
+        hero_lead: "Kadim İpek Yolu anıtlarından Kafkasya'nın yüksek dağ köylerine — özel ve grup turları, konforlu ulaşım ve yerel hikayelerle yolculuğunuzu planlayın.",
+        hero_cta1: "Tur Rezervasyonu",
+        badge_guide: "Rehber & Rota",
+        card_desc: "Her gezgin için kişiye özel rota planlaması, güvenli ulaşım organizasyonu ve her bölgenin kendine özgü tarihi hikayeleri.",
+        p1_val: "Özel",
+        p1: "Rotalar",
+        p2_val: "Konforlu",
+        p2: "Ulaşım",
+        p3_val: "Yerel",
+        p3: "Hikayeler",
+        tours_kicker: "POPÜLER ROTALAR",
+        tours_title: "Öne Çıkan Turlar & Rotalar",
+        tours_sub: "Azerbaycan'ın dört bir yanına özel, aile ve grup turları.",
+        tag_t1: "Tarih & Kültür",
+        dur_t1: "1 Günlük",
+        t1_title: "Bakü & Abşeron Turu",
+        t1_desc: "İçerişehir, Kız Kulesi, Şirvanşahlar Sarayı, Gobustan kaya resimleri, Ateşgah tapınağı ve Yanardağ rotası.",
+        tag_t2: "Dağ & Doğa",
+        dur_t2: "1–2 Günlük",
+        t2_title: "Kuzey Rotası",
+        t2_desc: "Beşparmak Dağı, Kuba, Geçreş ormanı, Avrupa'nın en yüksek yerleşimlerinden Kınalık (Xınalıq), Kusar ve Şahdağ.",
+        tag_t3: "Miras & Keşif",
+        dur_t3: "2–3 Günlük",
+        t3_title: "Kuzeybatı & Karabağ",
+        t3_desc: "Şamahı, Lahıc bakırcılık köyü, Gebele, Şeki Han Sarayı ile Şuşa ve Laçın yönünde özel kültür turları.",
+        tour_book_link: "Bu turu planla →",
+        notes_kicker: "REHBER GÜNLÜĞÜ",
+        notes_title: "Seyahat Notları & İpuçları",
+        notes_sub: "Yola çıkmadan önce faydalı bilgiler, dağ rotaları ve yerel kültür üzerine notlar.",
+        read_note: "Devamını oku →",
+        why_kicker: "NEDEN BİZİMLE SEYAHAT?",
+        why_title: "Neden Cümşüd Esgerov ile Seyahat?",
+        why_desc: "Sadece adresleri göstermiyoruz — her bölgenin ruhunu, tarihini ve en güzel manzara noktalarını tanıtıyoruz.",
+        w1: "İsteğinize ve zamanınıza uygun kişiselleştirilmiş rota planlaması",
+        w2: "Güvenli, konforlu ulaşım ve deneyimli rehberlik",
+        w3: "Gizli fotoğraf noktaları, yöresel mutfak ve samimi atmosfer",
+        ig_hint: "Seyahat videoları ve canlı rotalar:",
+        form_kicker: "TUR TALEBİ & REZERVASYON",
+        form_title: "Yolculuğunuzu Planlayalım",
+        form_desc: "Rotayı seçin ve iletişim bilgilerinizi bırakın — en kısa sürede sizinle iletişime geçilecektir.",
+        ph_name: "Adınız ve Soyadınız",
+        ph_contact: "Telefon / WhatsApp (+994 / +90...)",
+        ph_dateguests: "Tarih ve kişi sayısı (örn: 15 Mayıs, 4 kişi)",
+        ph_message: "Ek istekleriniz veya sorunuz...",
+        opt_t1: "Bakü & Abşeron Turu",
+        opt_t2: "Kuzey Rotası (Kuba - Kınalık)",
+        opt_t3: "Kuzeybatı & Karabağ",
+        opt_custom: "Kişiye Özel Rota",
+        submit_btn: "Tur Talebi Gönder",
+        confirm_title: "Tur talebiniz alındı!",
+        confirm_detail: "Cümşüd Esgerov (@yolgosteren) rota detayları için en kısa sürede sizinle iletişime geçecektir.",
+        footer_rights: "Azerbaycan Tur Rehberi"
+      },
+      ru: {
+        nav_tours: "Туры",
+        nav_routes: "Маршруты",
+        nav_notes: "Заметки гида",
+        nav_order: "Заказ тура",
+        cta_book: "Заказать тур",
+        kicker: "ДЖУМШУД АСКЕРОВ • ГИД ПО АЗЕРБАЙДЖАНУ",
+        hero_title: "Откройте историю, природу и скрытые маршруты Азербайджана с опытным гидом.",
+        hero_lead: "От памятников Великого Шёлкового пути до высокогорных сёл Кавказа — индивидуальные и групповые туры, комфортный транспорт и живые местные истории.",
+        hero_cta1: "Заказать тур",
+        badge_guide: "Гид и маршруты",
+        card_desc: "Индивидуальное планирование маршрута для каждого путешественника, безопасный транспорт и уникальные истории каждого региона.",
+        p1_val: "Личные",
+        p1: "Маршруты",
+        p2_val: "Комфорт",
+        p2: "Транспорт",
+        p3_val: "Живые",
+        p3: "Истории",
+        tours_kicker: "ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ",
+        tours_title: "Популярные туры и маршруты",
+        tours_sub: "Индивидуальные, семейные и групповые туры по всему Азербайджану.",
+        tag_t1: "История и культура",
+        dur_t1: "1 день",
+        t1_title: "Баку и Апшерон",
+        t1_desc: "Ичери-Шехер, Девичья башня, Дворец Ширваншахов, наскальные рисунки Гобустана, храм огня Атешгях и Янардаг.",
+        tag_t2: "Горы и природа",
+        dur_t2: "1–2 дня",
+        t2_title: "Северный маршрут",
+        t2_desc: "Гора Бешбармаг, Губа, лес Гечреш, высокогорное село Хыналыг, Гусар и горный курорт Шахдаг.",
+        tag_t3: "Наследие и экспедиции",
+        dur_t3: "2–3 дня",
+        t3_title: "Северо-Запад и Карабах",
+        t3_desc: "Шемаха, село ремесленников Лагич, Габала, Дворец Шекинских ханов, а также специальные туры в Шушу и Лачин.",
+        tour_book_link: "Заказать этот тур →",
+        notes_kicker: "ДНЕВНИК ГИДА",
+        notes_title: "Путевые заметки и советы",
+        notes_sub: "Полезная информация перед поездкой, советы по горным маршрутам и местной кухне.",
+        read_note: "Читать полностью →",
+        why_kicker: "ПОЧЕМУ С НАМИ?",
+        why_title: "Почему стоит путешествовать с Джумшудом Аскеровым?",
+        why_desc: "Мы не просто показываем локации — мы раскрываем душу, историю и лучшие панорамные точки каждого края.",
+        w1: "Индивидуальный маршрут под ваши интересы и график",
+        w2: "Безопасный, комфортный транспорт и опытное сопровождение",
+        w3: "Секретные фотолокации, аутентичная кухня и тёплая атмосфера",
+        ig_hint: "Видео из поездок и актуальные маршруты:",
+        form_kicker: "ЗАЯВКА НА ТУР",
+        form_title: "Спланируем ваше путешествие",
+        form_desc: "Выберите маршрут и оставьте контакты — мы свяжемся с вами в ближайшее время.",
+        ph_name: "Ваше имя и фамилия",
+        ph_contact: "Телефон / WhatsApp (+994...)",
+        ph_dateguests: "Дата и число гостей (напр.: 15 мая, 4 чел.)",
+        ph_message: "Ваши пожелания или вопросы...",
+        opt_t1: "Баку и Апшерон",
+        opt_t2: "Северный маршрут (Губа - Хыналыг)",
+        opt_t3: "Северо-Запад и Карабах",
+        opt_custom: "Индивидуальный маршрут",
+        submit_btn: "Отправить заявку",
+        confirm_title: "Ваша заявка на тур принята!",
+        confirm_detail: "Джумшуд Аскеров (@yolgosteren) скоро свяжется с вами для уточнения деталей маршрута.",
+        footer_rights: "Гид по Азербайджану"
+      },
+      en: {
+        nav_tours: "Tours",
+        nav_routes: "Routes",
+        nav_notes: "Travel Notes",
+        nav_order: "Booking",
+        cta_book: "Book a Tour",
+        kicker: "JUMSHUD ASGAROV • TOUR GUIDE IN AZERBAIJAN",
+        hero_title: "Discover Azerbaijan's history, nature, and hidden routes with an experienced local guide.",
+        hero_lead: "From ancient Silk Road landmarks to high Caucasus mountain villages — plan your journey with custom private or group tours, safe transport, and authentic local stories.",
+        hero_cta1: "Book Your Tour",
+        badge_guide: "Guide & Routes",
+        card_desc: "Tailored route planning for every traveler, comfortable and safe transport, and the living history behind every destination.",
+        p1_val: "Custom",
+        p1: "Routes",
+        p2_val: "Safe",
+        p2: "Transport",
+        p3_val: "Local",
+        p3: "Stories",
+        tours_kicker: "POPULAR DESTINATIONS",
+        tours_title: "Popular Tours & Routes",
+        tours_sub: "Private, family, and small-group tours across all regions of Azerbaijan.",
+        tag_t1: "History & Culture",
+        dur_t1: "1 Day",
+        t1_title: "Baku & Absheron Tour",
+        t1_desc: "Icherisheher (Old City), Maiden Tower, Shirvanshahs' Palace, Gobustan rock art, Ateshgah Fire Temple, and Yanardag.",
+        tag_t2: "Mountains & Nature",
+        dur_t2: "1–2 Days",
+        t2_title: "Northern Route",
+        t2_desc: "Beshbarmag Mountain, Guba, Qechresh forest, the ancient highland village of Khinalug, Gusar, and Shahdag.",
+        tag_t3: "Heritage & Expedition",
+        dur_t3: "2–3 Days",
+        t3_title: "Northwest & Karabakh",
+        t3_desc: "Shamakhi, Lahij copper-smith village, Gabala, Sheki Khan's Palace, plus curated journeys to Shusha and Lachin.",
+        tour_book_link: "Book this tour →",
+        notes_kicker: "GUIDE'S JOURNAL",
+        notes_title: "Travel Notes & Local Insights",
+        notes_sub: "Helpful tips before you travel, mountain route preparation, and Azerbaijani hospitality.",
+        read_note: "Read full note →",
+        why_kicker: "WHY TRAVEL WITH US?",
+        why_title: "Why Travel With Jumshud Asgarov?",
+        why_desc: "We don't just point out landmarks — we share the spirit, stories, and best scenic viewpoints of every region.",
+        w1: "Personalized itinerary tailored to your pace and interests",
+        w2: "Safe, comfortable transportation and seasoned guiding",
+        w3: "Hidden photo spots, authentic local cuisine, and warm hospitality",
+        ig_hint: "Travel reels and live routes:",
+        form_kicker: "TOUR BOOKING & INQUIRY",
+        form_title: "Let's Plan Your Trip",
+        form_desc: "Choose your route and leave your details — we will reach out shortly to finalize your itinerary.",
+        ph_name: "Your Full Name",
+        ph_contact: "Phone / WhatsApp (+994...)",
+        ph_dateguests: "Preferred date & guests (e.g. May 15, 4 guests)",
+        ph_message: "Additional preferences or questions...",
+        opt_t1: "Baku & Absheron Tour",
+        opt_t2: "Northern Route (Guba - Khinalug)",
+        opt_t3: "Northwest & Karabakh",
+        opt_custom: "Custom / Private Itinerary",
+        submit_btn: "Send Tour Inquiry",
+        confirm_title: "Your tour inquiry has been received!",
+        confirm_detail: "Jumshud Asgarov (@yolgosteren) will reach out shortly to discuss your route details.",
+        footer_rights: "Tour Guide in Azerbaijan"
+      }
+    };
+
+    // Multi-Lingual Travel Notes / Local Insights
+    const NOTES = [
+      {
+        id: 1,
+        tag: { az: "Dağ Marşrutları", tr: "Dağ Rotaları", ru: "Горные маршруты", en: "Mountain Prep" },
+        title: {
+          az: "Xınalıq və Şahdağ marşrutlarına necə hazırlaşmalı?",
+          tr: "Kınalık ve Şahdağ rotalarına nasıl hazırlanmalı?",
+          ru: "Как подготовиться к маршрутам в Хыналыг и Шахдаг?",
+          en: "How to prepare for Khinalug & Shahdag routes?"
+        },
+        excerpt: {
+          az: "Yüksək dağlıq ərazilərdə hava dəyişikliyi, rahat ayaqqabı seçimi və yol boyu dayanacaq nöqtələri.",
+          tr: "Yüksek dağlık bölgelerde hava değişimi, rahat ayakkabı seçimi ve yol boyu mola noktaları.",
+          ru: "Перепады погоды в горах, выбор удобной обуви и лучшие обзорные остановки по пути.",
+          en: "Weather shifts at high altitude, proper footwear, and scenic stops along the mountain road."
+        },
+        body: {
+          az: [
+            "Quba–Xınalıq yolu dəniz səviyyəsindən 2300 metrdən yüksəkliyə qalxır və Qafqazın ən təsirli mənzərələrini təqdim edir.",
+            "• Yay aylarında belə axşam saatlarında dağ havası sərin olur; yanınızda nazik gödəkçə və küləkdən qoruyan üst geyimi saxlayın.",
+            "• Qədim daş küçələrdə və mənzərə təpələrində rahat gəzmək üçün sürüşməyən idman və ya trekinq ayaqqabısı tövsiyə olunur.",
+            "• Marşrut boyu Qəçrəş meşəsi və Qudyalçay kanyonunda xüsusi foto fasilələri planlaşdırırıq."
+          ],
+          tr: [
+            "Kuba–Kınalık yolu deniz seviyesinden 2300 metrenin üzerine çıkar ve Kafkasya'nın en etkileyici manzaralarını sunar.",
+            "• Yaz aylarında bile akşamları dağ havası serin olur; yanınızda ince bir ceket veya rüzgarlık bulundurun.",
+            "• Tarihi taş sokaklarda ve seyir tepelerinde rahat yürümek için kaymayan yürüyüş ayakkabısı önerilir.",
+            "• Rota boyunca Geçreş ormanı ve Kudyalçay kanyonunda özel fotoğraf molaları veriyoruz."
+          ],
+          ru: [
+            "Дорога Губа–Хыналыг поднимается выше 2300 метров над уровнем моря и открывает одни из самых впечатляющих видов Кавказа.",
+            "• Даже летом вечерами в горах прохладно — возьмите с собой ветровку или лёгкую куртку.",
+            "• Для прогулок по старинным каменным улочкам и смотровым площадкам лучше выбрать удобную обувь с нескользящей подошвой.",
+            "• По пути мы обязательно делаем остановки в лесу Гечреш и у каньона реки Гудиалчай."
+          ],
+          en: [
+            "The Guba–Khinalug road climbs over 2,300 meters above sea level, offering some of the most dramatic scenery in the Caucasus.",
+            "• Even in summer, mountain evenings turn crisp — pack a light jacket or windbreaker.",
+            "• Sturdy, non-slip walking shoes are ideal for exploring ancient cobblestone lanes and scenic viewpoints.",
+            "• Along the way, we include dedicated photo stops at Qechresh Forest and the Gudiyalchay Canyon."
+          ]
+        }
+      },
+      {
+        id: 2,
+        tag: { az: "Mətbəx & Mədəniyyət", tr: "Mutfak & Kültür", ru: "Кухня и традиции", en: "Cuisine & Culture" },
+        title: {
+          az: "Azərbaycan mətbəxi və bölgələrin qonaqpərvərliyi",
+          tr: "Azerbaycan mutfağı ve bölgelerin misafirperverliği",
+          ru: "Азербайджанская кухня и гостеприимство регионов",
+          en: "Azerbaijani cuisine & regional hospitality"
+        },
+        excerpt: {
+          az: "Şəki pitisi, Quba qutabı, samovar çayı və hər bölgənin özünəməxsus süfrə mədəniyyəti.",
+          tr: "Şeki pitisi, Kuba kutabı, semaver çayı ve her bölgenin kendine özgü sofra kültürü.",
+          ru: "Шекинский пити, губинские кутабы, чай из самовара и гастрономические традиции каждого края.",
+          en: "Sheki piti, Guba qutab, samovar tea, and the signature culinary traditions of each region."
+        },
+        body: {
+          az: [
+            "Azərbaycanda hər bölgənin özünəməxsus dadı və qonaq qarşılama ənənəsi var. Səyahəti unudulmaz edən əsas detallardan biri də yerli süfrədir.",
+            "• Şəkidə saxsı qabda bişən ənənəvi piti və Şəki halvası, Lənkəranda ləvəngi, Qubada isə sac yeməkləri və kənd məhsulları xüsusi yer tutur.",
+            "• Turlar zamanı turist kütləsindən uzaq, yerli ailələrin və ustaların hazırladığı ən təmiz və dadlı məkanları seçirik."
+          ],
+          tr: [
+            "Azerbaycan'da her bölgenin kendine özgü lezzeti ve misafir ağırlama geleneği vardır. Yolculuğu unutulmaz kılan en güzel detaylardan biri yerel sofralardır.",
+            "• Şeki'de toprak kapta pişen geleneksel piti ve Şeki helvası, Kuba'da ise sac yemekleri ve köy ürünleri öne çıkar.",
+            "• Turlarımızda kalabalık turistik mekanlar yerine yerel lezzetleri en doğal haliyle sunan durakları tercih ediyoruz."
+          ],
+          ru: [
+            "В Азербайджане у каждого региона свой неповторимый вкус и традиции гостеприимства, которые делают поездку по-настоящему тёплой.",
+            "• В Шеки это традиционный пити в глиняных горшочках и шекинская халва, в Губе — блюда на садже и домашний чай из самовара.",
+            "• В наших турах мы выбираем проверенные аутентичные места с настоящей домашней кухней."
+          ],
+          en: [
+            "Every region of Azerbaijan has its own signature flavors and warm hospitality traditions that make each trip memorable.",
+            "• From slow-cooked piti and halva in Sheki to saj dishes and samovar tea in the northern highlands, food is central to the journey.",
+            "• During our tours, we prioritize authentic, trusted local spots over crowded tourist stops."
+          ]
+        }
+      },
+      {
+        id: 3,
+        tag: { az: "Səyahət Planlaması", tr: "Seyahat Planlama", ru: "Планирование", en: "Trip Planning" },
+        title: {
+          az: "Fərdi tur yoxsa qrup turu: hansını seçməli?",
+          tr: "Özel tur mu grup turu mu: hangisini seçmeli?",
+          ru: "Индивидуальный или групповой тур: что выбрать?",
+          en: "Private tour vs. group tour: which fits best?"
+        },
+        excerpt: {
+          az: "Ailəvi səfərlər, xarici qonaqlar və dost qrupları üçün ən uyğun tur formatının seçilməsi.",
+          tr: "Aile gezileri, yabancı misafirler ve arkadaş grupları için en uygun tur formatının seçimi.",
+          ru: "Как выбрать оптимальный формат поездки для семьи, иностранных гостей или компании друзей.",
+          en: "Choosing the right tour format for families, international guests, and groups of friends."
+        },
+        body: {
+          az: [
+            "Səyahətdən maksimum zövq almaq üçün tur formatını qrupun tərkibinə və maraqlarına uyğun seçmək vacibdir.",
+            "• Fərdi turlar: Saat və marşrut tam sizin istəyinizə uyğun qurulur, uşaqlı ailələr və xarici qonaqlar üçün ən rahat seçimdir.",
+            "• Kiçik qrup turları: Yeni insanlarla tanış olmaq, aktiv marşrutlarda birlikdə vaxt keçirmək və büdcəyə qənaət etmək üçün idealdır."
+          ],
+          tr: [
+            "Yolculuktan en yüksek keyfi almak için tur formatını katılımcıların beklentisine göre belirlemek önemlidir.",
+            "• Özel turlar: Saat ve rota tamamen size göre şekillenir; çocuklu aileler ve yurt dışından gelen misafirler için en konforlu seçenektir.",
+            "• Küçük grup turları: Yeni insanlarla tanışmak ve doğa rotalarını birlikte keşfetmek için idealdir."
+          ],
+          ru: [
+            "Чтобы поездка прошла максимально комфортно, формат тура лучше подобрать под состав и интересы участников.",
+            "• Индивидуальные туры: график и остановки полностью подстраиваются под вас — идеально для семей и иностранных гостей.",
+            "• Малые группы: отличный вариант для активных маршрутов, новых знакомств и совместных впечатлений."
+          ],
+          en: [
+            "Selecting the right tour style based on your group's pace and interests ensures the best travel experience.",
+            "• Private tours: Departure times and stops are 100% tailored to you — ideal for families and visiting guests.",
+            "• Small-group tours: Great for social travelers looking to explore scenic routes together."
+          ]
+        }
+      }
+    ];
+
+    let currentLang = "az";
+
+    function renderNotes() {
+      const grid = document.getElementById("notesGrid");
+      const dict = UI[currentLang];
+      grid.innerHTML = NOTES.map(note => `
+        <article class="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 hover:-translate-y-1">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-soft text-amber-theme mb-4">
+              ${note.tag[currentLang]}
+            </span>
+            <h3 class="font-serif text-2xl font-bold mb-2.5 leading-snug">
+              ${note.title[currentLang]}
+            </h3>
+            <p class="text-muted text-sm leading-relaxed">
+              ${note.excerpt[currentLang]}
+            </p>
+          </div>
+          <button type="button" onclick="openNote(${note.id})" class="self-start text-sm font-bold text-primary-theme hover:underline inline-flex items-center gap-1 cursor-pointer">
+            ${dict.read_note}
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = UI[lang];
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update input placeholders
+      document.getElementById("guestName").placeholder = dict.ph_name;
+      document.getElementById("guestContact").placeholder = dict.ph_contact;
+      document.getElementById("dateGuests").placeholder = dict.ph_dateguests;
+      document.getElementById("guestMessage").placeholder = dict.ph_message;
+
+      // Highlight active language pill
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const isActive = btn.dataset.lang === lang;
+        btn.classList.toggle("bg-primary-theme", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("text-muted", !isActive);
+      });
+
+      renderNotes();
+    }
+
+    // Pre-select tour and scroll to booking form
+    window.selectTour = function(tourValue) {
+      const select = document.getElementById("tourSelect");
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === tourValue) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("guestName").focus(), 450);
+    };
+
+    // Open Travel Note Modal
+    window.openNote = function(id) {
+      const note = NOTES.find(n => n.id === id);
+      if (!note) return;
+      document.getElementById("modalTag").textContent = note.tag[currentLang];
+      document.getElementById("modalTitle").textContent = note.title[currentLang];
+      document.getElementById("modalBody").innerHTML = note.body[currentLang]
+        .map(p => `<p>${p}</p>`)
+        .join("");
+      const modal = document.getElementById("noteModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    function closeNoteModal() {
+      const modal = document.getElementById("noteModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeNoteModal);
+    document.getElementById("noteModal").addEventListener("click", (e) => {
+      if (e.target.id === "noteModal") closeNoteModal();
+    });
+    document.getElementById("modalBookBtn").addEventListener("click", () => {
+      closeNoteModal();
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Language Switcher Events
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Light / Dark Mode Toggle
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isLight = root.dataset.theme === "light";
+      root.dataset.theme = isLight ? "dark" : "light";
+      document.getElementById("themeIcon").textContent = isLight ? "☀" : "☾";
+    });
+
+    // Tour Inquiry Form Submission
+    document.getElementById("tourForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const tour = document.getElementById("tourSelect").value;
+      const dict = UI[currentLang];
+
+      document.getElementById("confirmTitle").textContent = `${dict.confirm_title} (${name} — ${tour})`;
+      document.getElementById("confirmDetail").textContent = dict.confirm_detail;
+      document.getElementById("tourConfirmation").classList.remove("hidden");
+      e.target.reset();
+    });
+
+    // Initialize default language
+    applyLanguage("az");
+  </script>
+</body>
+</html>
